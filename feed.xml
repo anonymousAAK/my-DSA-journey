@@ -5,7 +5,16 @@
     <link>https://github.com/anonymousAAK/my-DSA-journey</link>
     <description>Weekly rotation of one real-world case study, one pattern drill, and one hard-mode challenge from the 30-week DSA Journey.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 16 Nov 2026 19:07:40 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 23 Nov 2026 20:45:52 +0000</lastBuildDate>
+    <item>
+      <title>Weekly Digest 2026-W48</title>
+      <link>https://github.com/anonymousAAK/my-DSA-journey/blob/main/WEEKLY.md</link>
+      <description>Case study: Token Bucket vs Sliding Window at Cloudflare/AWS
+Pattern drill (Week 29, #9): Design a service that fans out a single write into thousands of reads (e.g., a celebrity tweet). What architectural pattern handles this?
+Challenge 4 (Week 29): Sharded Counter With Eventual Consistency</description>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0000</pubDate>
+      <guid isPermaLink="false">weekly-2026-W48</guid>
+    </item>
     <item>
       <title>Weekly Digest 2026-W47</title>
       <link>https://github.com/anonymousAAK/my-DSA-journey/blob/main/WEEKLY.md</link>

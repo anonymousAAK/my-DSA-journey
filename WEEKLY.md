@@ -1,41 +1,41 @@
-# Weekly Digest — 2026-11-16 (ISO 2026-W47)
+# Weekly Digest — 2026-11-23 (ISO 2026-W48)
 
 One case study, one pattern drill, one challenge. Rotated weekly. Read these in any order; the goal is one bite-sized prompt per week to keep recognition warm even when you can't sit down for a full session.
 
 ## Case study
-**LRU vs LFU vs ARC in Redis**
+**Token Bucket vs Sliding Window at Cloudflare/AWS**
 
-Redis is an in-memory data store, often used as a cache in front of slower databases. A user configures Redis with a max memory cap. When that cap is hit and a new write arrives, Redis must **evict** something. The choice of *what* to evict is shockingly impactful: a wrong policy can collapse cache hit rate from 90% to 40% and double your database load. The eviction policy is also one of the most well-studied algorithmic problems in computer systems — it's essentially the page replacement problem, which was the subject of OS research literature for decades.
+A public API needs to throttle clients. Each client is allowed, say, 1,000 requests per minute. Above that, return HTTP 429. The naïve implementation breaks in a dozen ways at scale: clock skew between machines, bursty legitimate traffic, distributed state across thousands of front-ends, the desire to support multiple rate-limit tiers (per second, per minute, per day) on the same client. Cloudflare processes tens of millions of req/sec at edge; AWS API Gateway is similar. Their rate limiter has to be both algorithmically right and operationally fast.
 
-Read it in full: [`case_studies/real_world/08_lru_in_redis.md`](case_studies/real_world/08_lru_in_redis.md)
+Read it in full: [`case_studies/real_world/09_rate_limiting_at_scale.md`](case_studies/real_world/09_rate_limiting_at_scale.md)
 
 ## Pattern drill
-_From Week 28 (drill #8)._
+_From Week 29 (drill #9)._
 
-> Two players alternate moves on a 6×7 connect-four board. Compute the perfect-play outcome from the empty board.
+> Design a service that fans out a single write into thousands of reads (e.g., a celebrity tweet). What architectural pattern handles this?
 
 Name the pattern in one word and justify in one sentence. Do **not** look at the answer key until you've written your guess down.
 
-Drill source: [`Week 28/patterns.md`](Week 28/patterns.md)
+Drill source: [`Week 29/patterns.md`](Week 29/patterns.md)
 
 ## Hard-mode challenge
-### Challenge 3 (Week 28): Sprague–Grundy on a Custom Nim Variant
+### Challenge 4 (Week 29): Sharded Counter With Eventual Consistency
 
 **Spec**:
-"Staircase Nim": there are `n` piles indexed `1..n`. A move: pick a pile `i >= 1` and move some positive number of stones from pile `i` to pile `i-1` (stones moved to pile 0 are removed). Last player to move wins. Determine the winner from a given starting configuration.
+Implement a counter that supports `increment(shard_id)` and `total() -> sum across shards`. Increments are O(1); reads must scan all shards. Simulate `k` shards; each `increment` is routed to a random shard (or by `hash(thread_id) % k`). Demonstrate that increment-heavy workloads benefit from sharding because shards reduce contention.
 
-Required: prove (in journal) that the Grundy value of the game is XOR of pile sizes at **odd-indexed** piles only. Then implement.
+Bonus: implement a version with "lazy total" — cache the total and invalidate on increment; reads return cached total if no increments since last computation.
 
 **Constraints**:
-- `1 <= n <= 10^5`, pile sizes up to `10^9`
-- Time: O(n)
-- Memory: O(1)
+- `k` shards, up to `10^7` ops
+- Time: O(1) increment, O(k) total
+- Memory: O(k)
 
 **Test inputs**:
 | Input | Expected output |
 |
 
-Full spec: [`Week 28/challenges.md`](Week 28/challenges.md)
+Full spec: [`Week 29/challenges.md`](Week 29/challenges.md)
 
 ---
 
