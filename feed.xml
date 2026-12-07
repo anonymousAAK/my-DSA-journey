@@ -5,7 +5,16 @@
     <link>https://github.com/anonymousAAK/my-DSA-journey</link>
     <description>Weekly rotation of one real-world case study, one pattern drill, and one hard-mode challenge from the 30-week DSA Journey.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 21:51:20 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 22:21:58 +0000</lastBuildDate>
+    <item>
+      <title>Weekly Digest 2026-W50</title>
+      <link>https://github.com/anonymousAAK/my-DSA-journey/blob/main/WEEKLY.md</link>
+      <description>Case study: B-trees vs LSM Trees vs Hash Indexes
+Pattern drill (Week 1, #1): A vending machine accepts a single integer denoting cents. Print the value in dollars and cents formatted as `$D.CC`. Input fits in a 32-bit int; one query.
+Challenge 1 (Week 1): Safe Integer Average</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0000</pubDate>
+      <guid isPermaLink="false">weekly-2026-W50</guid>
+    </item>
     <item>
       <title>Weekly Digest 2026-W49</title>
       <link>https://github.com/anonymousAAK/my-DSA-journey/blob/main/WEEKLY.md</link>
