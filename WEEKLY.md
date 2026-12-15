@@ -1,31 +1,38 @@
-# Weekly Digest — 2026-12-07 (ISO 2026-W50)
+# Weekly Digest — 2026-12-15 (ISO 2026-W51)
 
 One case study, one pattern drill, one challenge. Rotated weekly. Read these in any order; the goal is one bite-sized prompt per week to keep recognition warm even when you can't sit down for a full session.
 
 ## Case study
-**B-trees vs LSM Trees vs Hash Indexes**
+**Rope Data Structure in VS Code / Sublime**
 
-A relational database needs to find rows fast. The table might have a billion rows; finding by primary key needs to be sub-millisecond. The database also needs to insert, update, and delete rows, *and* support range queries (`WHERE created_at BETWEEN ? AND ?`). All this while the data lives on disk — far slower than RAM — and while concurrent transactions are mutating things.
+A text editor displays a document and lets the user type, delete, paste, and undo. If the document is 10 lines, any data structure works — even a flat string. If it's a 500 MB log file or a 200,000-line generated source file, naïve representations collapse: inserting one character at the beginning of a 500 MB string would require shifting all 500 MB. VS Code, Sublime, Atom, Vim — all face this. How do you represent a giant editable document so every keystroke is fast?
 
-Read it in full: [`case_studies/real_world/11_database_indexes_btree.md`](case_studies/real_world/11_database_indexes_btree.md)
+Read it in full: [`case_studies/real_world/12_text_editor_rope.md`](case_studies/real_world/12_text_editor_rope.md)
 
 ## Pattern drill
-_From Week 1 (drill #1)._
+_From Week 2 (drill #2)._
 
-> A vending machine accepts a single integer denoting cents. Print the value in dollars and cents formatted as `$D.CC`. Input fits in a 32-bit int; one query.
+> Read an integer score 0–100 and print the letter grade: A (>=90), B (>=80), C (>=70), D (>=60), F otherwise.
 
 Name the pattern in one word and justify in one sentence. Do **not** look at the answer key until you've written your guess down.
 
-Drill source: [`Week 1/patterns.md`](Week 1/patterns.md)
+Drill source: [`Week 2/patterns.md`](Week 2/patterns.md)
 
 ## Hard-mode challenge
-### Challenge 1 (Week 1): Safe Integer Average
+### Challenge 2 (Week 2): Tax Bracket Salary Computer
 
 **Spec**:
-Read two integers from standard input (each can be any value in the 32-bit signed range) and print their integer average truncated toward zero. Your program must not overflow, even when both inputs are near `Integer.MAX_VALUE` or `Integer.MIN_VALUE`. Do not promote the inputs to a wider type as your only defense — explain in your journal why a naive `(a+b)/2` is wrong and demonstrate a safe formula.
+Read a non-negative integer gross annual salary in USD. Compute the take-home pay using these progressive brackets (in order):
+- 0% on the first 10,000
+- 10% on the next 30,000 (i.e., income from 10,001 to 40,000)
+- 20% on the next 60,000 (40,001 to 100,000)
+- 30% on the next 150,000 (100,001 to 250,000)
+- 40% on everything above 250,000
+
+Print the net salary as an integer (round half-to-even). Use only `if/else` control flow — no arrays, no maps. The challenge is to compose the conditional structure cleanly.
 
 **Constraints**:
-- Input size: two integers, each in `[-2^31, 2^31 - 1]`
+- Input size: salary in `[0, 10^9]`
 - Time: O(1)
 - Memory: O(1)
 
@@ -33,7 +40,7 @@ Read two integers from standard input (each can be any value in the 32-bit signe
 | Input | Expected output |
 |
 
-Full spec: [`Week 1/challenges.md`](Week 1/challenges.md)
+Full spec: [`Week 2/challenges.md`](Week 2/challenges.md)
 
 ---
 
